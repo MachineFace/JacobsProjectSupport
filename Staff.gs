@@ -262,9 +262,17 @@ const GetStaff = () => {
  */
 const StaffEmailAsString = () => {
   try {
-    let emaillist = SheetService.GetColumnDataByHeader(OTHERSHEETS.Staff, `EMAIL`)
-      .filter(Boolean);
-    let f = [...new Set(emaillist)].toString();
+    
+    const last_row = OTHERSHEETS.Staff.getLastRow();
+    let data = [];
+    for(let row = 2; row < last_row; row++) {
+      const line = SheetService.GetRowData(OTHERSHEETS.Staff, row);
+      if(line.Type == `DS` || line.Type == `MA`) {
+        data.push(line.EMAIL);
+      }
+    }
+    let f = [...new Set(data)].toString();
+    console.info(f);
     return f;
   } catch(err) {
     console.error(`"StaffEmailAsString()" failed: ${err}`);
